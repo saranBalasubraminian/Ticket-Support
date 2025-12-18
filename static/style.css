@@ -1,0 +1,9 @@
+/* static/style.css */
+/* Optional custom styling */
+.container {
+    max-width: 800px;
+}
+.badge {
+    min-width: 100px;
+    text-align: center;
+}

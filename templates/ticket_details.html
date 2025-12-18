@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Ticket #{{ ticket.id }}{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Ticket Details (#{{ ticket.id }})</h1>
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            {{ ticket.title }}
+        </div>
+        <div class="card-body">
+            <p class="card-text"><strong>Status:</strong> 
+                <span class="badge bg-{{ 'success' if ticket.status == 'Closed' else ('warning' if ticket.status == 'In Progress' else 'danger') }}">
+                    {{ ticket.status }}
+                </span>
+            </p>
+            <p class="card-text"><strong>Raised On:</strong> {{ ticket.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+            <hr>
+            <p class="card-text"><strong>Description:</strong></p>
+            <p class="card-text">{{ ticket.description }}</p>
+
+            {% if ticket.status != 'Closed' %}
+            <hr>
+            <form method="POST" action="{{ url_for('close_ticket', ticket_id=ticket.id) }}" 
+                  onsubmit="return confirm('Are you sure you want to close this ticket?');">
+                <button type="submit" class="btn btn-success">
+                    Close Ticket
+                </button>
+            </form>
+            {% else %}
+            <hr>
+            <div class="alert alert-success">This ticket is closed.</div>
+            {% endif %}
+            
+            <a href="{{ url_for('index') }}" class="btn btn-secondary mt-3">Back to List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
